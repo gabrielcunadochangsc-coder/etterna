@@ -1001,12 +1001,12 @@ webcalc(Php::Parameters& parameters)
 			ssr =
 			  calc->CalcMain(newVector,
 							 rate,
-							 std::min(wife, static_cast<double>(0.9975F)));
+							 std::min(wife, static_cast<double>(0.99F)));
 		} catch (std::exception& e) {
 			throw Php::Exception(e.what());
 		}
 
-		// ssr = calc->CalcMain(newVector, rate, min(wife, 0.9975));
+		// ssr = calc->CalcMain(newVector, rate, min(wife, 0.99));
 	}
 
 	Php::Value assoc;
