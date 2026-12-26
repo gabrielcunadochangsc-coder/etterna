@@ -937,7 +937,7 @@ MinaSDCalcDebug(
 	calc.debugmode = true;
 	calc.ssr = true;
 	calc.keycount = keycount;
-	calc.CalcMain(NoteInfo, musicrate, min(goal, 0.9975F));
+	calc.CalcMain(NoteInfo, musicrate, min(goal, 1F));
 	make_debug_strings(calc, debugstrings);
 
 	handInfo.emplace_back(calc.debugValues.at(left_hand));
@@ -1001,12 +1001,12 @@ webcalc(Php::Parameters& parameters)
 			ssr =
 			  calc->CalcMain(newVector,
 							 rate,
-							 std::min(wife, static_cast<double>(0.99F)));
+							 std::min(wife, static_cast<double>(1F)));
 		} catch (std::exception& e) {
 			throw Php::Exception(e.what());
 		}
 
-		// ssr = calc->CalcMain(newVector, rate, min(wife, 0.99));
+		// ssr = calc->CalcMain(newVector, rate, min(wife, 1));
 	}
 
 	Php::Value assoc;
